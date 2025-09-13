@@ -1,0 +1,247 @@
+.app {
+  width: 100%;
+  min-width: 300px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app h1 {
+  text-align: center;
+  color: #495057;
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+
+/* ヘッダー */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 20px;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.app-header h1 {
+  text-align: center;
+  flex: 1;
+  margin: 0;
+}
+
+
+
+/* メインレイアウト */
+.main-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  margin-top: 20px;
+  margin-left:50px;
+  width: 80%;
+  box-sizing: border-box;
+}
+
+/* ハンバーガーメニュー用のスタイル */
+.menu-header {
+  display: none; /* デフォルトでは非表示 */
+}
+
+.menu-content {
+  display: block;
+}
+
+.left-section {
+  width: 250px;
+  flex-shrink: 0;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  min-height: 400px;
+}
+
+.center-section {
+  flex: 1;
+  min-width: 0; /* flexboxのオーバーフローを防ぐ */
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* 横幅いっぱいに伸張 */
+}
+
+.right-section {
+  width: 350px;
+  margin-left: 20px;
+}
+
+/* スマートフォン対応（768px以下） */
+@media (max-width: 850px) {
+  .app {
+    padding: 15px;
+  }
+  
+  .app h1 {
+    font-size: 2rem;
+  }
+  
+  /* ハンバーガーメニューを表示 */
+  .hamburger-menu {
+    display: flex;
+  }
+  
+  /* 左右セクションを非表示 */
+  .left-section,
+  .right-section {
+    display: none;
+  }
+  
+  /* メインレイアウトを縦並びに */
+  .main-layout {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  /* スマートフォンではタブレット用の達成済みTODOを非表示 */
+  .tablet-finish-todo {
+    display: none;
+  }
+  
+  /* 左セクションをハンバーガーメニューとして表示 */
+  .left-section.menu-open {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: white;
+    border: none;
+    border-radius: 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    overflow-y: auto;
+  }
+  
+  /* メニューヘッダーを表示 */
+  
+
+  .left-section.menu-open .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+  }
+  
+  .left-section.menu-open .menu-header h2 {
+    margin: 0;
+    color: #495057;
+    font-size: 1.5rem;
+  }
+  
+  .close-menu {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #6c757d;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+  
+  .close-menu:hover {
+    background-color: #e9ecef;
+    color: #495057;
+  }
+}
+
+/* タブレット対応（769px - 1024px） */
+@media (min-width: 851px) and (max-width: 1200px) {
+  .right-section {
+    display: none; /* タブレットでは非表示 */
+  }
+  
+  .main-layout {
+    gap: 20px;
+  }
+  
+  /* タブレット用の達成済みTODO表示 */
+  .tablet-finish-todo {
+    display: block;
+    margin-top: 30px;
+  }
+  
+  /* タブレット時はcenter-sectionを横幅いっぱいに */
+  .center-section {
+    align-items: stretch; /* 横幅いっぱいに伸張 */
+  }
+
+  /* メニューを表示 */
+  .menu-header {
+    width: 80%;
+  }
+}
+
+/* デスクトップ対応（1025px以上） */
+@media (min-width: 1201px) {
+  .main-layout {
+    gap: 40px;
+    margin-left: 50px;
+  }
+  
+  .right-section {
+    margin-top: -30px;
+    width: 400px;
+    margin-left: 200px;
+  }
+  
+  /* デスクトップではタブレット用の達成済みTODOを非表示 */
+  .tablet-finish-todo {
+    display: none;
+  }
+  
+  /* デスクトップ時はcenter-sectionを横幅いっぱいに */
+  .center-section {
+    align-items: stretch; /* 横幅いっぱいに伸張 */
+  }
+}
+
+/* メニューリンクのスタイル */
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.menu-link {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  text-align: left;
+}
+
+.menu-link:hover {
+  background-color: #0056b3;
+}
+
+
